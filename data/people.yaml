@@ -35,6 +35,10 @@ groups:
   - name: Nishkarsh Agarwal
     phd: true
     email: nagarwal2@lbl.gov
+  - name: Takumi Suzumura
+    phd: true
+    photo: people/takumi-suzumura.webp
+    email: tsuzumura@lbl.gov
 - title: Graduate Students
   members:
   - name: Madelyn I. Payne
@@ -75,7 +79,10 @@ groups:
     - (joint student with Prof. Mark Asta)
     photo: people/dongin-jung.webp
     email: donginjung@berkeley.edu
+  - name: Jeannie Tsou
+    lines:
+    - Ph.D. Student, UCB Chemistry
 - title: Undergraduate Students
   members:
-  - name: Ryan
-  - name: Diya
+  - name: Ryan Zhou
+  - name: Diya Bhat

@@ -3,7 +3,8 @@
 
 Google Scholar has no API, so new papers come from OpenAlex (free, no key needed
 for light use), matched on Andy Minor's ORCID. Existing entries are never changed
-or removed; new ones are inserted in year order and printed so you can review them.
+or removed; new ones go at the top of their year, newest first, and are printed so
+you can review them.
 
     python3 scripts/update_publications.py              # papers from the last 2 years
     python3 scripts/update_publications.py --since 2020
@@ -87,7 +88,7 @@ def fetch(since):
         "filter": f"authorships.author.orcid:{ORCID},from_publication_date:{since}-01-01",
         "per-page": "200",
         "cursor": "*",
-        "select": "doi,title,publication_year,type,primary_location,biblio,authorships",
+        "select": "doi,title,publication_year,publication_date,type,primary_location,biblio,authorships",
         "mailto": "aminor@berkeley.edu",
     }
     if os.environ.get("OPENALEX_API_KEY"):
@@ -136,6 +137,7 @@ def main():
         if not e["title"] or (e.get("doi") or "").lower() in have_doi or norm_title(e["title"]) in have_title:
             continue
         have_title.add(norm_title(e["title"]))
+        e["_date"] = w.get("publication_date") or ""
         new.append(e)
 
     if not new:
@@ -147,10 +149,11 @@ def main():
     if args.dry_run:
         return
 
-    # Insert each new entry before the first existing entry from an earlier year.
-    for e in sorted(new, key=lambda e: e.get("year") or 0, reverse=True):
+    # Put each new entry at the top of its year, newest first: insert oldest first,
+    # each one going above everything from the same or an earlier year.
+    for e in sorted(new, key=lambda e: e.pop("_date")):
         y = e.get("year") or 0
-        i = next((k for k, p in enumerate(pubs) if (p.get("year") or 0) < y), len(pubs))
+        i = next((k for k, p in enumerate(pubs) if (p.get("year") or 0) <= y), len(pubs))
         pubs.insert(i, e)
     save(header, pubs)
     print(f"Wrote {DATA.relative_to(DATA.parent.parent)}. Check the entries (type, title) before committing.")

@@ -4,6 +4,18 @@
 #   doi      links the title to https://doi.org/<doi>
 #   scholar  Google Scholar citation id, used as the link when there is no DOI
 
+- title: Frozen 2D Adatom Gas at the Surface of Gold–Copper Alloys
+  authors: HX Wong, Y Yan, K Wang, F Liu, K Reidy, M Guo, EJ Crumlin, AM Minor, ...
+  venue: ACS Nano 20 (46), 31647-31656, 2026
+  year: 2026
+  type: article
+  doi: 10.1021/acsnano.6c13553
+- title: Competing mechanisms toughen bcc binary and medium-entropy alloys at 20 K
+  authors: DH Cook, X Chen, MD O'Leary, S Rao, W Wang, CH Belcher, MI Payne, PPPO Borges, ...
+  venue: Nature 658 (8137), 923-929, 2026
+  year: 2026
+  type: article
+  doi: 10.1038/s41586-026-11065-7
 - title: (Invited) Harnessing Atomic Ordering in SiGeSn Towards High-Performance Mid-Infrared Integrated Photonics
   authors: S Liu, Y Wang, X Wang, J Liu, S Chen, X Jin, T Li, L Vogl, AM Minor, ...
   venue: 250th ECS Meeting (October 25-29, 2026), 2026
