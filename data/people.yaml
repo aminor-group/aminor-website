@@ -89,3 +89,7 @@ groups:
   members:
   - name: Ryan Zhou
   - name: Diya Bhat
+    lines:
+    - Undergraduate Student, UCB MSE
+    photo: people/diya-bhat.webp
+    email: diyabhat@berkeley.edu
